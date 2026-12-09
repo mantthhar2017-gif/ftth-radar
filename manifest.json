@@ -1,0 +1,39 @@
+{
+  "id": "./",
+  "name": "FTTH IQ Radar — رادار أعمدة المشروع الوطني",
+  "short_name": "FTTH IQ Radar",
+  "description": "التطبيق الرسمي لإدارة وفحص أعمدة ومشتركين المشروع الوطني للإنترنت الضوئي FTTH وقراءات البور dBm",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0905",
+  "theme_color": "#f59e0b",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": [
+    "utilities",
+    "productivity",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

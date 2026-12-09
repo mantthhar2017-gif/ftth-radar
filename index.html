@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FTTH IQ Radar — رادار أعمدة المشروع الوطني</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="FTTH IQ Radar" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f59e0b" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="shortcut icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <link rel="stylesheet" href="./fonts.css"><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./mobile.css">
+  
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #f4f6fa;
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.24s ease, color 0.24s ease;
+    }
+
+    /* DARK MODE */
+    html.dark body {
+      background-color: #0b0e14;
+      color: #f8fafc;
+    }
+    html.dark .bg-white {
+      background-color: #141922 !important;
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    html.dark .bg-white\/95 {
+      background-color: rgba(16, 20, 28, 0.95) !important;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/70 {
+      background-color: #1a212d !important;
+      color: #e2e8f0;
+    }
+    html.dark .bg-slate-100,
+    html.dark .bg-slate-200 {
+      background-color: #212a38 !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-300,
+    html.dark .border-slate-100 {
+      border-color: rgba(255, 255, 255, 0.09) !important;
+    }
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 {
+      color: #f8fafc !important;
+    }
+    html.dark .text-slate-700,
+    html.dark .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+
+    /* ROYAL GOLD & MATTE-OBSIDIAN MODE (المود الفاخر المعتمد) */
+    html.gold body {
+      background-color: #0c0d0e;
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(16, 185, 129, 0.07), transparent 45%),
+        radial-gradient(circle at 82% 0%, rgba(245, 158, 11, 0.09), transparent 45%);
+      color: #f8fafc;
+    }
+    html.gold .bg-white {
+      background: linear-gradient(165deg, #181a1d 0%, #121417 100%) !important;
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.09) !important;
+      box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+    html.gold .bg-white\/95 {
+      background: rgba(17, 19, 22, 0.94) !important;
+      border-color: rgba(245, 158, 11, 0.25) !important;
+    }
+    html.gold .bg-slate-900 {
+      background: linear-gradient(145deg, #1e2126 0%, #14161a 100%) !important;
+      border-color: rgba(245, 158, 11, 0.30) !important;
+      color: #f8fafc !important;
+    }
+    html.gold .bg-slate-50,
+    html.gold .bg-slate-50\/70 {
+      background: rgba(28, 31, 36, 0.85) !important;
+      color: #f1f5f9;
+    }
+    html.gold .bg-slate-100,
+    html.gold .bg-slate-200 {
+      background: rgba(36, 40, 46, 0.92) !important;
+      color: #e2e8f0 !important;
+    }
+    html.gold .border-slate-200,
+    html.gold .border-slate-200\/80,
+    html.gold .border-slate-300,
+    html.gold .border-slate-100 {
+      border-color: rgba(255, 255, 255, 0.09) !important;
+    }
+    html.gold .text-slate-900,
+    html.gold .text-slate-800 {
+      color: #ffffff !important;
+    }
+    html.gold .text-slate-700,
+    html.gold .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html.gold .text-slate-500,
+    html.gold .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    html.gold .bg-blue-600 {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%) !important;
+      color: #090602 !important;
+      border-color: #fde68a !important;
+      font-weight: 900 !important;
+    }
+    html.gold .bg-blue-600 span,
+    html.gold .bg-blue-600 div,
+    html.gold .bg-blue-600 svg {
+      color: #090602 !important;
+    }
+    html.gold .bg-blue-50,
+    html.gold .bg-blue-50\/70,
+    html.gold .bg-blue-100,
+    html.gold .bg-indigo-50 {
+      background-color: rgba(245, 158, 11, 0.14) !important;
+      border-color: rgba(245, 158, 11, 0.32) !important;
+    }
+    html.gold .text-blue-950,
+    html.gold .text-blue-800,
+    html.gold .text-blue-700,
+    html.gold .text-blue-600,
+    html.gold .text-indigo-700 {
+      color: #fbbf24 !important;
+    }
+    html.gold .bg-emerald-50,
+    html.gold .bg-emerald-50\/70 {
+      background-color: rgba(16, 185, 129, 0.13) !important;
+      border-color: rgba(52, 211, 153, 0.30) !important;
+    }
+    html.gold .text-emerald-800,
+    html.gold .text-emerald-700,
+    html.gold .text-emerald-600 {
+      color: #4ade80 !important;
+    }
+    html.gold .bg-rose-50,
+    html.gold .bg-rose-50\/70 {
+      background-color: rgba(239, 68, 68, 0.14) !important;
+      border-color: rgba(248, 113, 113, 0.32) !important;
+    }
+    html.gold .text-rose-800,
+    html.gold .text-rose-700,
+    html.gold .text-rose-600 {
+      color: #f87171 !important;
+    }
+
+    /* LUXURY MATTE-OBSIDIAN RING & 6-ROW TELEMETRY CARD (نسخة مطورة فاخرة من الصورة) */
+    .lux-ring-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.75rem;
+      background: linear-gradient(160deg, #1b1e21 0%, #131518 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.10) !important;
+      box-shadow: 0 24px 55px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+      color: #f8fafc !important;
+    }
+    html.gold .lux-ring-card {
+      background: linear-gradient(160deg, #1a1c1e 0%, #121416 100%) !important;
+      border: 1.5px solid rgba(245, 158, 11, 0.24) !important;
+      box-shadow: 0 24px 55px -15px rgba(0, 0, 0, 0.85), 0 0 30px -12px rgba(16, 185, 129, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Interactive Status Row inside the Ring Card */
+    .lux-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.85rem;
+      border-radius: 1.1rem;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .lux-status-row:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateX(-4px);
+    }
+
+    /* Tinted Circular Icon Badge (44x44px — Exact Match to Reference Photo + Inner Glow) */
+    .lux-circle-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+    }
+    .lux-status-row:hover .lux-circle-icon,
+    .pole-pill:hover .lux-circle-icon {
+      transform: scale(1.08);
+    }
+
+    .lux-circle-emerald {
+      background: radial-gradient(circle at 30% 30%, rgba(52, 211, 153, 0.22), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: #4ade80;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+    .lux-circle-slate {
+      background: radial-gradient(circle at 30% 30%, rgba(148, 163, 184, 0.22), rgba(100, 116, 139, 0.14));
+      border: 1px solid rgba(148, 163, 184, 0.30);
+      color: #cbd5e1;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.10);
+    }
+    .lux-circle-rose {
+      background: radial-gradient(circle at 30% 30%, rgba(248, 113, 113, 0.24), rgba(185, 28, 28, 0.16));
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #f87171;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+    .lux-circle-amber {
+      background: radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.24), rgba(180, 83, 9, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fbbf24;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+    .lux-circle-purple {
+      background: radial-gradient(circle at 30% 30%, rgba(192, 132, 252, 0.26), rgba(126, 34, 206, 0.18));
+      border: 1px solid rgba(192, 132, 252, 0.38);
+      color: #c084fc;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+    .lux-circle-blue {
+      background: radial-gradient(circle at 30% 30%, rgba(96, 165, 250, 0.24), rgba(29, 78, 216, 0.16));
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #60a5fa;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+
+    /* Splitter Port Pill inside Pole Card */
+    .splitter-port-pill {
+      border-radius: 12px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: monospace;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .splitter-port-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .pole-pill {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pole-pill:hover {
+      transform: translateY(-2px);
+    }
+    .port-row {
+      transition: all 0.18s ease;
+    }
+    @keyframes radarPulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35), 0 10px 30px -5px rgba(245, 158, 11, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0), 0 15px 40px -5px rgba(245, 158, 11, 0.65); }
+    }
+    .login-emblem-glow {
+      animation: radarPulseGlow 3.2s infinite ease-in-out;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(245, 158, 11, 0.4);
+      border-radius: 9999px;
+    }
+
+    .ftth-bg-watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+    .ftth-bg-watermark-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-12deg);
+      opacity: 0.025;
+    }
+    html.gold .ftth-bg-watermark-inner {
+      opacity: 0.04;
+    }
+
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white pb-14">
+
+  
+  <!-- ELEGANT TRANSPARENT FTTH WATERMARK INSIDE MAIN INTERFACE -->
+  <div class="ftth-bg-watermark" aria-hidden="true">
+    <div class="ftth-bg-watermark-inner">
+      <svg width="360" height="140" viewBox="0 0 360 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="180" cy="70" r="62" stroke="currentColor" stroke-width="2.2" stroke-dasharray="6 6" class="text-amber-500"/>
+        <circle cx="180" cy="70" r="48" stroke="currentColor" stroke-width="1.5" class="text-blue-500"/>
+        <path d="M25 70 Q102 15 180 70 T335 70" stroke="currentColor" stroke-width="3" fill="none" class="text-amber-500"/>
+        <path d="M25 82 Q102 135 180 82 T335 82" stroke="currentColor" stroke-width="1.8" fill="none" class="text-blue-400"/>
+      </svg>
+      <div style="font-size: 7.8rem; font-weight: 900; letter-spacing: 0.20em; line-height: 0.95; font-family: 'Cairo', sans-serif;" class="text-amber-500">
+        FTTH
+      </div>
+      <div style="font-size: 1.05rem; font-weight: 900; letter-spacing: 0.34em; margin-top: 0.45rem;" class="text-amber-400">
+        FTTH IQ RADAR • NATIONAL PROJECT
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP MAIN HEADER (موحد ومتناسق بدون أي تداخل) -->
+  <header id="app-header" class="hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-4 py-2.5 sm:px-6">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <img src="data:image/jpeg;base64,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" alt="FTTH IQ Radar" class="w-11 h-11 rounded-xl object-cover border border-amber-500/50 shadow-sm shrink-0" />
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-black text-slate-900 tracking-tight">FTTH IQ RADAR</h1>
+            <span class="hidden sm:inline-block px-2.5 py-0.5 text-[11px] font-extrabold rounded-lg bg-blue-50 text-blue-700 border border-blue-200">المشروع الوطني — الديوانية</span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-semibold">إدارة ومراقبة الأعمدة والمشتركين</p>
+        </div>
+      </div>
+
+      <!-- Controls Bar: Theme + User + Quick Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 4-Way Theme Toggle -->
+        <div class="flex items-center bg-slate-100 border border-slate-200 rounded-xl p-1 text-xs gap-1">
+          <button type="button" id="theme-btn-light" onclick="setThemeMode('light')" class="px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1">
+            <span>نهاري</span>
+          </button>
+          <button type="button" id="theme-btn-dark" onclick="setThemeMode('dark')" class="px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1">
+            <span>ليلي</span>
+          </button>
+          <button type="button" id="theme-btn-gold" onclick="setThemeMode('gold')" class="px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1">
+            <span>كولد</span>
+          </button>
+          <button type="button" id="theme-btn-auto" onclick="setThemeMode('auto')" class="px-2.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1">
+            <span class="hidden md:inline">تلقائي</span>
+          </button>
+        </div>
+
+        <!-- Current User & Logout -->
+        <div id="current-user-pill" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold border border-slate-700">
+          <span id="current-user-badge-text">المدير العام</span>
+          <button type="button" onclick="logoutAndLockSite()" class="px-2 py-0.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-[11px] text-white font-bold transition">خروج</button>
+        </div>
+
+        <!-- Download HTML & Settings Buttons -->
+        <button type="button" id="btn-header-download-site" onclick="downloadStandaloneIndexHTML()" class="px-3 py-1.5 rounded-xl text-xs font-black bg-blue-600 hover:bg-blue-700 text-white transition">
+          تحميل الموقع
+        </button>
+
+        <button type="button" id="btn-open-settings-drawer" aria-label="القائمة والإعدادات" onclick="openSettingsDrawer()" class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 transition">
+          القائمة والإعدادات
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main id="app-main" class="hidden relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 pt-4 space-y-4">
+
+    <!-- Active Limited Account Notice Bar -->
+    <div id="limited-account-banner" class="hidden rounded-2xl bg-violet-950 text-white p-3.5 border border-violet-700 shadow-md flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2.5 py-1 rounded-xl bg-violet-700 text-amber-300 font-black">حساب فرعي بصلاحيات محدودة</span>
+        <div>
+          <span class="font-black text-sm" id="limited-banner-name">فني الصيانة</span>
+          <span class="text-violet-200 mr-2" id="limited-banner-perms">(الصلاحيات المفعلة: قراءة الأعمدة ومعرفة تفاصيلها والبور فقط)</span>
+        </div>
+      </div>
+      <button type="button" onclick="openLoginSwitchModal()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition">
+        تبديل الحساب
+      </button>
+    </div>
+
+    <!-- INSTANT SPOTLIGHT SUBSCRIBER JUMP BAR (البحث والانتقال المباشر للمشترك من أعلى الواجهة) -->
+    <section class="lux-ring-card p-3.5 sm:p-4 relative z-30">
+      <div class="relative">
+        <label class="block text-[11px] font-black text-emerald-400 mb-1.5 flex items-center justify-between">
+          <span>🔍 بحث وانتقال مباشر لمشترك (الاسم، الرمز مثل HL/KR، المعرف، السيريال)</span>
+          <span class="text-[10px] text-slate-400 font-semibold">اضغط Enter للانتقال الفوري</span>
+        </label>
+        <div class="relative flex items-center">
+          <input
+            id="quick-jump-sub-input"
+            type="text"
+            autocomplete="off"
+            oninput="handleQuickJumpSubInput(this.value)"
+            onfocus="if(this.value.trim()) handleQuickJumpSubInput(this.value)"
+            onkeydown="handleQuickJumpSubKeydown(event)"
+            placeholder="اكتب اسم المشترك أو رمزه (مثال: سيف، HL، 1069219)..."
+            class="w-full rounded-xl pl-9 pr-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-400 font-bold outline-none transition focus:border-emerald-400"
+            style="background: rgba(0,0,0,0.45); border: 1px solid rgba(52, 211, 153, 0.3);"
+          />
+          <button type="button" id="quick-jump-sub-clear" onclick="clearQuickJumpSub()" class="hidden absolute left-2.5 px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-black">✕</button>
+        </div>
+        <div id="quick-jump-sub-results" class="hidden absolute right-0 left-0 top-full mt-1.5 rounded-2xl shadow-2xl overflow-hidden z-50 max-h-[360px] overflow-y-auto" style="background: #14171c; border: 1px solid rgba(52, 211, 153, 0.4);"></div>
+      </div>
+    </section>
+
+    <!-- LUXURY CIRCULAR DONUT GAUGE & 6-ROW STATUS SYSTEM (تطوير فاخر ودقيق لنظام الصورة المرفقة) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+      <!-- Main Card (8 Cols): 6 Circular-Icon Status Rows + Interactive Multi-Segment Donut Gauge -->
+      <div class="lg:col-span-8 lux-ring-card p-5 sm:p-6 flex flex-col justify-between">
+        <!-- Top Status Header Bar (مثل شارة "واتساب متصل" في الصورة مع أزرار التبديل السريع بين الصفحتين) -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-2 border-b border-white/10">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openCloudSyncModal()" id="cloud-sync-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer hover:opacity-90" style="background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.35); color: #4ade80;" title="اضغط لإعداد أو فحص رابط المزامنة التلقائية 24/7">
+              <span id="cloud-sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="cloud-sync-label">رادار المشروع الوطني متصل</span>
+            </button>
+            <button type="button" onclick="triggerCloudSyncNow(true)" id="btn-sync-now" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold bg-white/5 hover:bg-white/10 text-amber-300 border border-amber-500/30 transition" title="جلب أحدث التغييرات من السحابة الآن">
+              <span>🔄 مزامنة الآن</span>
+            </button>
+            <span id="active-zone-summary-badge" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-slate-300 border border-white/10">
+              كل الزونات
+            </span>
+          </div>
+
+          <!-- Quick Agent Page Switcher (الكل / alhil / hle) right inside the Top Status Bar -->
+          <div class="inline-flex items-center rounded-full p-1 text-xs gap-1" style="background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.10);">
+            <button type="button" id="main-acct-all" onclick="setAccountFilter('all')" class="px-3 py-1 rounded-full font-black bg-emerald-500 text-slate-950 transition">
+              الكل (<span id="main-cnt-acct-all">980</span>)
+            </button>
+            <button type="button" id="main-acct-alhil" onclick="setAccountFilter('alhil')" class="px-3 py-1 rounded-full font-bold text-slate-300 hover:text-white transition">
+              alhil (<span id="main-cnt-acct-alhil">908</span>)
+            </button>
+            <button type="button" id="main-acct-hle" onclick="setAccountFilter('hle')" class="px-3 py-1 rounded-full font-bold text-slate-300 hover:text-white transition">
+              hle (<span id="main-cnt-acct-hle">72</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Body: 6 Detailed Circular-Icon Rows (Right in RTL) + Precision Multi-Segment Donut Gauge (Left in RTL) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-auto py-1">
+
+          <!-- Right Column in RTL (7 Cols): The 6 Interactive Status Rows with Circular Tinted Icons, Sub-labels, Colored Counts & Chevrons (<) -->
+          <div class="md:col-span-7 space-y-2">
+
+            <!-- 1. نشط (Active Subscription) -->
+            <div onclick="openSplitDetailsModal('active')" class="lux-status-row" title="اضغط لعرض قائمة المشتركين النشطين بالكامل">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="lux-circle-icon lux-circle-emerald">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm sm:text-base font-black text-white leading-tight">نشط</div>
+                  <div class="text-[11px] text-slate-400 font-semibold truncate">اشتراك ساري المفعول في النظام</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span id="ring-pct-active" class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">81%</span>
+                <span id="ring-cnt-active" class="text-xl sm:text-2xl font-black font-mono" style="color: #4ade80;">795</span>
+                <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </div>
+            </div>
+
+            <!-- 2. متصل الآن (Connected Online Session) -->
+            <div onclick="openSplitDetailsModal('online_now')" class="lux-status-row" title="اضغط لعرض المشتركين المتصلين بالراوتر حالياً (Active Session)">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="lux-circle-icon lux-circle-emerald">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1.5" fill="currentColor"/></svg>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm sm:text-base font-black text-white leading-tight">متصل الآن</div>
+                  <div class="text-[11px] text-slate-400 font-semibold truncate">جلسة فعالة وسحب بيانات حي (IP)</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Online</span>
+                <span id="ring-cnt-online-now" class="text-xl sm:text-2xl font-black font-mono" style="color: #4ade80;">787</span>
+                <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </div>
+            </div>
+
+            <!-- 3. غير متصل (Active Subscription, Router/Session Disconnected) -->
+            <div onclick="openSplitDetailsModal('disconnected_now')" class="lux-status-row" title="اضغط لعرض المشتركين الفعالين الذين راوترهم مطفأ أو غير متصل حالياً">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="lux-circle-icon lux-circle-slate">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2 2l20 20M8.53 16.11a6 6 0 016.95 0M5 12.55a11 11 0 015.17-2.39m8.91 2.39a11 11 0 00-4.03-2.18M1.42 9a16 16 0 014.7-2.88m16.46 2.88a16 16 0 00-11.22-3.42"/><circle cx="12" cy="20" r="1.5" fill="currentColor"/></svg>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm sm:text-base font-black text-white leading-tight">غير متصل</div>
+                  <div class="text-[11px] text-slate-400 font-semibold truncate">اشتراك نشط لكن الراوتر مطفأ حالياً</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/20 text-slate-300 border border-slate-500/30">بدون جلسة</span>
+                <span id="ring-cnt-disconnected" class="text-xl sm:text-2xl font-black font-mono text-slate-300">8</span>
+                <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </div>
+            </div>
+
+            <!-- 4. منتهي (Expired Subscription / Offline) -->
+            <div onclick="openSplitDetailsModal('offline')" class="lux-status-row" title="اضغط لعرض المشتركين المنتهية صلاحية اشتراكهم (الطافين)">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="lux-circle-icon lux-circle-rose">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path stroke-linecap="round" d="M12 9v4l2.5 2.5M9 2h6M3 3l18 18"/></svg>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm sm:text-base font-black text-white leading-tight">منتهي</div>
+                  <div class="text-[11px] text-slate-400 font-semibold truncate">انتهت صلاحية الاشتراك (طافي)</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span id="ring-pct-expired" class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">19%</span>
+                <span id="ring-cnt-expired" class="text-xl sm:text-2xl font-black font-mono" style="color: #f87171;">185</span>
+                <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </div>
+            </div>
+
+            <!-- 5. قربوا الانتهاء (Expiring Within 48h) -->
+            <div onclick="openSplitDetailsModal('expiring')" class="lux-status-row" title="اضغط لعرض المشتركين الذين تنتهي صلاحيتهم اليوم أو خلال 48 ساعة">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="lux-circle-icon lux-circle-amber">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4m0 4h.01"/></svg>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm sm:text-base font-black text-white leading-tight">قربوا الانتهاء</div>
+                  <div class="text-[11px] text-slate-400 font-semibold truncate">تنتهي صلاحيتهم اليوم أو خلال يومين</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">تنبيه تجديد</span>
+                <span id="ring-cnt-expiring" class="text-xl sm:text-2xl font-black font-mono" style="color: #fbbf24;">85</span>
+                <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </div>
+            </div>
+
+            <!-- 6. بدون نت (No ONT Linked / Critical Optical Signal) -->
+            <div onclick="openSplitDetailsModal('no_net')" class="lux-status-row" title="اضغط لعرض المشتركين بدون جهاز ONT مربوط أو بإشارة ضعيفة">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="lux-circle-icon lux-circle-purple">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1.5" fill="currentColor"/></svg>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm sm:text-base font-black text-white leading-tight">بدون نت</div>
+                  <div class="text-[11px] text-slate-400 font-semibold truncate">بدون سيريال ONT فعال أو إشارة حرجة</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30">فحص فني</span>
+                <span id="ring-cnt-nonet" class="text-xl sm:text-2xl font-black font-mono" style="color: #c084fc;">3</span>
+                <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Left Column in RTL (5 Cols): Luxury Interactive Circular Gauge with Inner Gold Tick Ring & Live Stats -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center">
+            <div onclick="openSplitDetailsModal('all')" class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center cursor-pointer group" title="اضغط لاستعراض وبحث كافة المشتركين">
+              <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 220 220">
+                <!-- Subtle Outer Luxury Rim -->
+                <circle cx="110" cy="110" r="98" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" />
+                <!-- Main Track Ring -->
+                <circle cx="110" cy="110" r="82" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="20" />
+                <!-- Active Emerald Ring Arc -->
+                <circle id="donut-active-arc" cx="110" cy="110" r="82" fill="none" stroke="#4ade80" stroke-width="20" stroke-linecap="round" stroke-dasharray="418 515.2" stroke-dashoffset="0" class="transition-all duration-700" style="filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.35));" />
+                <!-- Expired Red Capsule Segment on Top (Exact Match to Reference Photo) -->
+                <circle id="donut-expired-arc" cx="110" cy="110" r="82" fill="none" stroke="#ef4444" stroke-width="20" stroke-linecap="round" stroke-dasharray="97 515.2" stroke-dashoffset="-418" class="transition-all duration-700" style="filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.45));" />
+                <!-- Inner Decorative Precision Dashed Ring -->
+                <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(245, 158, 11, 0.22)" stroke-width="1.5" stroke-dasharray="4 6" />
+              </svg>
+
+              <!-- Center Telemetry Readout -->
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+                <span id="kpi-total-subs" class="text-4xl sm:text-5xl font-black font-mono tracking-tight leading-none" style="color: #4ade80;">980</span>
+                <span class="text-base sm:text-lg font-extrabold text-slate-200 mt-1">مشترك</span>
+                <div class="mt-2 px-3 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono font-bold text-amber-400">
+                  <span id="kpi-online-pct">81% شغال</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Action Pills Underneath the Donut Ring -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
+              <label class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition cursor-pointer flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span>رفع تحديث JSON</span>
+                <input type="file" accept=".json,.txt" class="hidden" onchange="handleFileUpload(event)" />
+              </label>
+              <button type="button" onclick="copyExtractorScript()" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <span>كود السحب</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Companion Card (4 Cols): FAT Poles, Splitter Ports & Optical Power Summary in the Exact Same Circular-Icon Style -->
+      <div class="lg:col-span-4 lux-ring-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+          <div class="flex items-center gap-3">
+            <span class="lux-circle-icon lux-circle-amber">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M7 6h10M5 10h14M8 14h8"/><circle cx="12" cy="5" r="2" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-white">أعمدة وبوكسات FAT</h3>
+              <p class="text-[11px] text-slate-400 font-semibold">سعة القواطع ومعدل الإشارة الضوئية</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-black bg-amber-500/15 text-amber-300 border border-amber-500/30">OLT &amp; FAT</span>
+        </div>
+
+        <div class="space-y-2.5 my-auto">
+          <!-- Row 1: Total FAT Poles -->
+          <div onclick="document.getElementById('direct-pole-search-input')?.focus()" class="lux-status-row" title="اضغط للبحث المباشر عن أي عمود">
+            <div class="flex items-center gap-3">
+              <span class="lux-circle-icon lux-circle-blue">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="3" width="16" height="18" rx="2"/><path stroke-linecap="round" d="M8 7h8M8 11h8M8 15h5"/></svg>
+              </span>
+              <div>
+                <div class="text-sm font-black text-white">إجمالي الأعمدة</div>
+                <div class="text-[11px] text-slate-400 font-semibold">البوكسات الفعالة بالخدمة</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="kpi-total-poles" class="text-xl font-black font-mono text-sky-400">170</span>
+              <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </div>
+          </div>
+
+          <!-- Row 2: Occupied vs Total Ports -->
+          <div class="lux-status-row">
+            <div class="flex items-center gap-3">
+              <span class="lux-circle-icon lux-circle-emerald">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </span>
+              <div>
+                <div class="text-sm font-black text-white">البورتات المشغولة</div>
+                <div class="text-[11px] text-slate-400 font-semibold">من السعة الكلية للأعمدة</div>
+              </div>
+            </div>
+            <span id="kpi-ports-usage" class="text-sm font-black font-mono text-emerald-400">980/2720</span>
+          </div>
+
+          <!-- Row 3: Available Free Ports -->
+          <div class="lux-status-row">
+            <div class="flex items-center gap-3">
+              <span class="lux-circle-icon lux-circle-slate">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              </span>
+              <div>
+                <div class="text-sm font-black text-white">بورتات متاحة للربط</div>
+                <div class="text-[11px] text-slate-400 font-semibold">جاهزة لإضافة مشتركين</div>
+              </div>
+            </div>
+            <span id="kpi-free-ports" class="text-sm font-black font-mono text-slate-200">1740 متاح</span>
+          </div>
+
+          <!-- Row 4: Mean Optical Power -->
+          <div class="lux-status-row">
+            <div class="flex items-center gap-3">
+              <span class="lux-circle-icon lux-circle-amber">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </span>
+              <div>
+                <div class="text-sm font-black text-white">معدل البور العام</div>
+                <div class="text-[11px] text-slate-400 font-semibold">متوسط إشارة المشتركين</div>
+              </div>
+            </div>
+            <span id="kpi-avg-power" class="text-sm font-black font-mono text-amber-400">-20.3 dBm</span>
+          </div>
+        </div>
+
+        <!-- Quick Add Pole / Subscriber Footer -->
+        <div class="pt-3 border-t border-white/10 grid grid-cols-2 gap-2">
+          <button type="button" id="btn-header-add-pole" onclick="openPoleModal()" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition">+ إضافة عمود</button>
+          <button type="button" id="btn-header-add-sub" onclick="openSubscriberModal()" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">+ ربط مشترك</button>
+        </div>
+
+        <!-- Hidden compatibility IDs -->
+        <div class="hidden">
+          <span id="kpi-online-subs"></span>
+          <span id="kpi-offline-subs"></span>
+          <span id="kpi-los-breakdown"></span>
+          <span id="kpi-pwroff-breakdown"></span>
+          <span id="kpi-weak-subs"></span>
+          <span id="kpi-worst-pole"></span>
+          <span id="compact-pill-offline-count"></span>
+          <span id="compact-pill-online-count"></span>
+          <span id="compact-pill-expiring-count"></span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FDT ZONES & POLES RADAR PANEL (بنفس ترتيب وتصميم اللوحة الدائرية والصفوف التفاعلية) -->
+    <section class="lux-ring-card p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3.5 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold" style="background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.35); color: #fbbf24;">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>قواطع الزونات الميدانية (FDT Zones)</span>
+          </div>
+          <span class="text-[11px] text-slate-400 font-semibold hidden sm:inline">اضغط على أي زون لفرز أعمدته ومشتركيه فوراً</span>
+        </div>
+        <span id="zones-panel-active-label" class="text-xs font-mono font-extrabold text-emerald-400">الكل مفعل (170 عمود)</span>
+      </div>
+
+      <!-- Zones Interactive List + Zones Donut Ring -->
+      <div id="zones-icons-grid" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center"></div>
+    </section>
+
+    <!-- MAIN POLE INSPECTOR WORKSPACE (بنفس تصميم الصفوف التفاعلية والأيقونات الدائرية وحلقة العمود) -->
+    <section id="view-poles" class="space-y-4">
+
+      <!-- MOBILE QUICK POLE BAR & VIEW SWITCHER -->
+      <div class="lg:hidden lux-ring-card p-3.5 space-y-2.5 sticky top-[62px] z-20">
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <input
+              id="mobile-pole-search-input"
+              type="text"
+              autocomplete="off"
+              oninput="handleDirectPoleSearch(this.value)"
+              onkeydown="handleDirectPoleSearchKeydown(event)"
+              placeholder="اكتب رقم الفات للانتقال المباشر (مثال: 41 أو FAT41)..."
+              class="w-full rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-400 font-bold outline-none focus:border-amber-400"
+              style="background: rgba(255,255,255,0.06); border: 1px solid rgba(245, 158, 11, 0.3);"
+            />
+          </div>
+          <select id="pole-filter" onchange="handleMobilePoleSelect(this.value)" class="max-w-[155px] rounded-xl px-2.5 py-2 text-xs font-extrabold text-white outline-none" style="background: #141619; border: 1px solid rgba(255,255,255,0.14);">
+            <option value="all">كل الأعمدة</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl text-xs" style="background: rgba(0,0,0,0.35);">
+          <button type="button" id="mob-tab-details" onclick="setMobilePolePane('details')" class="py-2 px-3 rounded-lg font-black bg-emerald-500 text-slate-950 shadow-sm transition flex items-center justify-center gap-1.5">
+            <span>تفاصيل العمود والمشتركين</span>
+          </button>
+          <button type="button" id="mob-tab-list" onclick="setMobilePolePane('list')" class="py-2 px-3 rounded-lg font-bold text-slate-300 transition flex items-center justify-center gap-1.5">
+            <span>قائمة الأعمدة</span>
+            <span id="mob-poles-count-badge" class="px-1.5 py-0.2 rounded bg-white/10 text-emerald-400 font-mono text-[10px]">170</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+
+        <!-- Right Sidebar (4 Cols on Desktop): Direct Pole Search + Interactive Pole Rows in Exact IMG_9239 Style -->
+        <div id="pole-sidebar-pane" class="hidden lg:block lg:col-span-4 lux-ring-card overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-white/10 space-y-3" style="background: rgba(0,0,0,0.25);">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="lux-circle-icon lux-circle-emerald" style="width: 40px; height: 40px; min-width: 40px; min-height: 40px;">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+                </span>
+                <div>
+                  <h2 class="text-sm font-black text-white">بحث واختيار العمود (FAT)</h2>
+                  <p class="text-[11px] text-slate-400 font-semibold" id="sidebar-zone-subtitle">اختر العمود أو اكتب رقمه مباشرة</p>
+                </div>
+              </div>
+              <button type="button" id="btn-sidebar-new-pole" onclick="openPoleModal()" class="px-2.5 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-[11px] font-black transition">+ عمود</button>
+            </div>
+
+            <!-- Instant Pole Number Search Box -->
+            <div class="relative">
+              <input
+                id="direct-pole-search-input"
+                type="text"
+                autocomplete="off"
+                oninput="handleDirectPoleSearch(this.value)"
+                onkeydown="handleDirectPoleSearchKeydown(event)"
+                placeholder="ابحث برقم الفات للانتقال المباشر (مثال: 41 أو FAT41) — Enter..."
+                class="w-full rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-400 font-bold outline-none transition focus:border-amber-400"
+                style="background: rgba(255,255,255,0.06); border: 1px solid rgba(245, 158, 11, 0.3);"
+              />
+              <button
+                type="button"
+                id="clear-pole-search-btn"
+                onclick="clearDirectPoleSearch()"
+                class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] text-slate-200 font-bold"
+              >مسح</button>
+            </div>
+
+            <!-- Subscriber / Suffix Code Search (مثال: HL أو DH أو KR) + Live Count Badge -->
+            <div class="space-y-2 pt-0.5">
+              <div class="grid grid-cols-2 gap-2">
+                <div class="relative">
+                  <input
+                    id="search-input"
+                    type="text"
+                    oninput="handleFilterChange()"
+                    placeholder="بحث بالاسم أو الرمز (مثال: HL, DH, KR)..."
+                    class="w-full rounded-xl px-3 py-2 text-[11px] text-white placeholder-slate-400 font-bold outline-none"
+                    style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);"
+                  />
+                </div>
+                <select id="status-filter" onchange="handleFilterChange()" class="w-full rounded-xl px-2.5 py-2 text-[11px] font-bold text-slate-200 outline-none" style="background: #141619; border: 1px solid rgba(255,255,255,0.14);">
+                  <option value="all">كل المشتركين</option>
+                  <option value="online">النشطين فقط (Online)</option>
+                  <option value="offline">المنتهين فقط (Offline)</option>
+                  <option value="weak_power">إشارة ضعيفة (&le; -24.5)</option>
+                </select>
+              </div>
+
+              <!-- Live Search Count Pill (يظهر فوراً عدد المشتركين المطابقين للرمز مثل HL = 47) -->
+              <div id="sidebar-search-count-bar" class="hidden rounded-xl p-2.5 bg-amber-500/15 border border-amber-500/35 flex items-center justify-between gap-2 text-[11px]">
+                <span id="sidebar-search-count-text" class="font-extrabold text-amber-300">العدد المطابق: 0 مشترك</span>
+                <button type="button" onclick="clearSubscriberSearch()" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-[10px]">مسح البحث</button>
+              </div>
+            </div>
+            <div class="hidden">
+              <select id="sort-filter" onchange="handleFilterChange()"><option value="pole_asc">ترتيب</option></select>
+            </div>
+          </div>
+
+          <div id="pole-selector-list" class="p-3.5 space-y-2 max-h-[740px] overflow-y-auto"></div>
+        </div>
+
+        <!-- Left Detail Panel (8 Cols): Selected Pole Ring Panel & Subscriber Rows -->
+        <div id="pole-details-pane" class="lg:col-span-8 space-y-4">
+          <div id="poles-grid" class="space-y-4"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SLIDE-OVER POPUP SIDE DRAWER FOR ALL SETTINGS, SECONDARY ACCOUNTS, PAGES, TABLE & DIAGNOSTICS -->
+  <div id="settings-drawer-backdrop" onclick="closeSettingsDrawer()" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
+
+  <aside id="settings-side-drawer" class="fixed top-0 left-0 bottom-0 z-50 hidden w-full max-w-4xl bg-white border-r border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+    <!-- Drawer Top Header -->
+    <div class="p-4 sm:p-5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-blue-600 flex items-center justify-center text-lg font-black shadow">⚙️</span>
+        <div>
+          <h2 class="text-base font-black">لوحة الإعدادات والأدوات المتقدمة</h2>
+          <p class="text-[11px] text-slate-300">إدارة الحسابات الثانوية والصلاحيات • ربط الصفحات • جدول الإكسل • وتشخيص الأعطال</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="closeSettingsDrawer()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-extrabold border border-slate-600 transition">
+          ✕ إغلاق والعودة للأعمدة
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Navigation Tabs -->
+    <div class="px-4 sm:px-5 py-3 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center gap-2 shrink-0">
+      <button type="button" id="tab-users" onclick="switchView('users')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-sm transition">
+        👥 الحسابات الثانوية والصلاحيات
+      </button>
+      <button type="button" id="tab-pages" onclick="switchView('pages')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-white transition">
+        📄 ربط الصفحات واللصق السريع
+      </button>
+      <button type="button" id="tab-subscribers" onclick="switchView('subscribers')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-white transition">
+        📊 الجدول الشامل وتصدير Excel
+      </button>
+      <button type="button" id="tab-diagnostics" onclick="switchView('diagnostics')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-white transition">
+        🛠️ تشخيص الأعطال وأداة السحب
+      </button>
+      <button type="button" id="btn-header-deploy-guide" onclick="closeSettingsDrawer(); openDeploySiteModal()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 hover:bg-amber-600 text-white transition mr-auto">
+        🌐 نشر وتحديث رابط الموقع
+      </button>
+
+      <!-- Account Switcher inside Drawer -->
+      <div id="account-switcher-bar" class="flex items-center bg-white border border-slate-200 rounded-xl p-1 text-[11px] gap-1">
+        <button type="button" id="acct-all" onclick="setAccountFilter('all')" class="px-2.5 py-1 rounded-lg font-extrabold bg-blue-600 text-white">الكل</button>
+        <button type="button" id="acct-hle" onclick="setAccountFilter('hle')" class="px-2.5 py-1 rounded-lg font-bold text-slate-700">hle</button>
+        <button type="button" id="acct-alhil" onclick="setAccountFilter('alhil')" class="px-2.5 py-1 rounded-lg font-bold text-slate-700">alhil</button>
+        <span id="extra-account-buttons" class="contents"></span>
+      </div>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5 bg-slate-50">
+
+      <!-- DRAWER SECTION 1: SECONDARY ACCOUNTS & PERMISSIONS -->
+      <section id="view-users" class="space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+              <div>
+                <h2 id="staff-form-title" class="text-sm font-black text-slate-900">+ فتح حساب ثانوي جديد بصلاحيات محددة</h2>
+                <p class="text-[11px] text-slate-500">حدد يوزر ورمز الحساب وما يحق له رؤيته أو تعديله</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-violet-50 text-violet-700 border border-violet-200">صلاحيات</span>
+            </div>
+
+            <form id="staff-user-form" onsubmit="saveStaffUserForm(event)" class="space-y-3 text-xs">
+              <input type="hidden" id="staff-edit-id" value="" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-slate-700 font-bold mb-1">اسم الموظف / الفني</label>
+                  <input id="staff-name-input" type="text" required placeholder="مثال: فني الصيانة - علي" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold outline-none focus:border-blue-600" />
+                </div>
+                <div>
+                  <label class="block text-slate-700 font-bold mb-1">الزون المسموح له رؤيته</label>
+                  <select id="staff-zone-input" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold outline-none focus:border-blue-600">
+                    <option value="all">كل الزونات (جميع الأعمدة)</option>
+                    <option value="FDW0175-2">زون FDW175 فقط (40 عمود)</option>
+                    <option value="FDW0176-2">زون FDW176 فقط (42 عمود)</option>
+                    <option value="FDW0177-2">زون FDW177 فقط (52 عمود)</option>
+                    <option value="FDW0178-3">زون FDW178 فقط (41 عمود)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-slate-700 font-bold mb-1">اسم المستخدم (Username)</label>
+                  <input id="staff-username-input" type="text" required placeholder="مثال: tech1" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold outline-none focus:border-blue-600" />
+                </div>
+                <div>
+                  <label class="block text-slate-700 font-bold mb-1">الرمز السري (PIN)</label>
+                  <input id="staff-pin-input" type="text" required placeholder="مثال: 1122" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold outline-none focus:border-blue-600" />
+                </div>
+              </div>
+
+              <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-slate-900 text-xs">الصلاحيات المسموحة:</span>
+                  <button type="button" onclick="applyReadOnlyPreset()" class="text-[11px] font-bold text-blue-600 hover:underline">ضبط: قراءة الأعمدة فقط</button>
+                </div>
+
+                <label class="flex items-start gap-2 p-2 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                  <input id="perm-view-poles" type="checkbox" checked disabled class="mt-0.5 w-4 h-4 accent-blue-600" />
+                  <div>
+                    <div class="font-extrabold text-slate-900">1. قراءة الأعمدة ومعرفة تفاصيلها ومستوى البور</div>
+                    <div class="text-[10px] text-slate-500">تصفح الأعمدة، البحث برقم العمود، ومعرفة الشغال والطافي والبور dBm</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2 p-2 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                  <input id="perm-retest-power" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-blue-600" />
+                  <div>
+                    <div class="font-extrabold text-slate-900">2. فحص البورت المباشر وإرسال تقرير واتساب</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2 p-2 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                  <input id="perm-view-sub-details" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-blue-600" />
+                  <div>
+                    <div class="font-extrabold text-slate-900">3. إظهار سيريال الـ ONT ومعرف المشترك</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2 p-2 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                  <input id="perm-edit-subs" type="checkbox" class="mt-0.5 w-4 h-4 accent-blue-600" />
+                  <div>
+                    <div class="font-extrabold text-slate-900">4. إضافة وتعديل وحذف المشتركين على البورتات</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2 p-2 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                  <input id="perm-edit-poles" type="checkbox" class="mt-0.5 w-4 h-4 accent-blue-600" />
+                  <div>
+                    <div class="font-extrabold text-slate-900">5. إضافة وتعديل الأعمدة وبوكسات الـ FAT</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2 p-2 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                  <input id="perm-manage-export" type="checkbox" class="mt-0.5 w-4 h-4 accent-blue-600" />
+                  <div>
+                    <div class="font-extrabold text-slate-900">6. تصدير واستيراد البيانات وإدارة الصفحات</div>
+                  </div>
+                </label>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button type="submit" class="flex-1 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-black transition">
+                  حفظ الحساب والصلاحيات
+                </button>
+                <button type="button" onclick="resetStaffUserForm()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">
+                  جديد
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                <div>
+                  <h3 class="text-sm font-black text-slate-900">👑 إعدادات حساب المدير العام وبوابة الدخول</h3>
+                  <p class="text-[11px] text-slate-500">فعّل خيار طلب تسجيل الدخول ليفتح الموقع لكل شخص حسب صلاحياته فقط</p>
+                </div>
+                <label class="inline-flex items-center gap-2 cursor-pointer bg-amber-50 border border-amber-300 px-3 py-1.5 rounded-xl text-xs font-extrabold text-amber-900">
+                  <input id="require-login-checkbox" type="checkbox" onchange="saveAdminAuthSettings()" class="w-4 h-4 accent-amber-600" />
+                  <span>طلب تسجيل الدخول عند فتح الموقع</span>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs items-end">
+                <div>
+                  <label class="block text-slate-700 font-bold mb-1">اسم مستخدم المدير</label>
+                  <input id="admin-username-setting" type="text" value="admin" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold outline-none focus:border-blue-600" />
+                </div>
+                <div>
+                  <label class="block text-slate-700 font-bold mb-1">الرمز السري للمدير</label>
+                  <input id="admin-pin-setting" type="text" value="" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold outline-none focus:border-blue-600" />
+                </div>
+                <button type="button" onclick="saveAdminAuthSettings()" class="py-2 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold transition">
+                  حفظ بيانات المدير
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+              <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 text-xs text-amber-950 space-y-1">
+                <div class="font-black">⚠️ مهم جداً بعد إضافة أو تعديل أي حساب فني:</div>
+                <p class="text-[11px] leading-relaxed">
+                  بعد حفظ حساب الفني هنا، اضغط زر <strong>"⬇️ تحميل index.html بالحسابات الجديدة"</strong> وارفع الملف في Netlify (Deploys) لكي تنتقل الحسابات الجديدة إلى رابط موقعك ويطلب من الفني تسجيل الدخول تلقائياً.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                <div>
+                  <h3 class="text-sm font-black text-slate-900">الحسابات الثانوية الفعالة (<span id="staff-count-badge">0</span> حساب)</h3>
+                  <p class="text-[11px] text-slate-500">اضغط "نسخ بيانات الدخول" لإرسال اليوزر والرمز والرابط للفني عبر واتساب</p>
+                </div>
+                <button type="button" onclick="downloadStandaloneIndexHTML()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black shadow-sm transition">
+                  ⬇️ تحميل index.html بالحسابات الجديدة
+                </button>
+              </div>
+              <div id="staff-users-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DRAWER SECTION 2: PAGES & SMART PASTE -->
+      <section id="view-pages" class="hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+              <div>
+                <h2 class="text-sm font-black text-slate-900">1. صفحات الوكيل المربوطة</h2>
+                <p class="text-[11px] text-slate-500">حساباتك على <span class="font-mono text-blue-600 font-bold">admin.ftth.iq</span></p>
+              </div>
+            </div>
+            <div id="linked-pages-list" class="space-y-2.5"></div>
+
+            <form id="add-page-form" onsubmit="saveNewPortalPage(event)" class="bg-slate-50 rounded-2xl p-4 space-y-3 text-xs border border-slate-200">
+              <h3 class="font-extrabold text-slate-900 text-xs">+ إضافة صفحة وكيل جديدة</h3>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-slate-700 font-bold mb-1">معرف الصفحة / اليوزر</label>
+                  <input id="new-page-code" type="text" required placeholder="مثال: hle2" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono outline-none" />
+                </div>
+                <div>
+                  <label class="block text-slate-700 font-bold mb-1">اسم الصفحة للعرض</label>
+                  <input id="new-page-label" type="text" required placeholder="مثال: صفحة الدغارة 2" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 outline-none" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-slate-700 font-bold mb-1">رابط لوحة الصفحة</label>
+                  <input id="new-page-url" type="text" value="https://admin.ftth.iq" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono outline-none" />
+                </div>
+                <div>
+                  <label class="block text-slate-700 font-bold mb-1">منطقة التغطية</label>
+                  <input id="new-page-zone" type="text" placeholder="مثال: قاطع المركز" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 outline-none" />
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold transition">حفظ وإضافة الصفحة</button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <h2 class="text-sm font-black text-slate-900">2. لصق مباشر لبيانات الصفحة أو الإكسل</h2>
+                <p class="text-[11px] text-slate-500">انسخ المشتركين والصقهم هنا ليتم توزيعهم على العمود تلقائياً</p>
+              </div>
+              <button type="button" onclick="fillSmartPasteExample()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300">تجربة نص جاهز</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <label class="block text-slate-700 font-bold mb-1">الصفحة</label>
+                <select id="paste-target-account" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold outline-none"></select>
+              </div>
+              <div>
+                <label class="block text-slate-700 font-bold mb-1">العمود المستهدف</label>
+                <select id="paste-target-pole" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold outline-none"></select>
+              </div>
+              <div>
+                <label class="block text-slate-700 font-bold mb-1">أو اسم عمود جديد</label>
+                <input id="paste-new-pole-name" type="text" placeholder="مثال: عمود 405 - FAT-12" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 outline-none" />
+              </div>
+            </div>
+
+            <textarea id="smart-paste-textarea" rows="6" placeholder="الصق أسطر المشتركين هنا..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-slate-900 outline-none"></textarea>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="processSmartPagePaste()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                تحليل النص وإضافة المشتركين للعمود
+              </button>
+              <label class="cursor-pointer px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition inline-flex items-center gap-1.5">
+                <span>رفع ملف CSV / JSON</span>
+                <input id="file-upload-input" type="file" accept=".csv,.txt,.json" onchange="handleFileUpload(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DRAWER SECTION 3: FULL SUBSCRIBERS TABLE & EXPORT -->
+      <section id="view-subscribers" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-black text-slate-900">الجدول الشامل لجميع المشتركين وقراءات البور</h2>
+              <p class="text-xs text-slate-500 font-medium" id="subs-table-subtitle">عرض جميع المشتركين المربوطين على الأعمدة</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="exportDataJSON()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition">تصدير JSON</button>
+              <button type="button" onclick="exportDataCSV()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition">تصدير Excel / CSV</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto max-h-[65vh]">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 sticky top-0">
+                <tr>
+                  <th class="py-3 px-3 font-extrabold">العمود / البورت</th>
+                  <th class="py-3 px-3 font-extrabold">المشترك واليوزر</th>
+                  <th class="py-3 px-3 font-extrabold">الوكيل</th>
+                  <th class="py-3 px-3 font-extrabold">الحالة</th>
+                  <th class="py-3 px-3 font-extrabold">بور المشترك (ONT Rx)</th>
+                  <th class="py-3 px-3 font-extrabold">بور البدالة (OLT Rx)</th>
+                  <th class="py-3 px-3 font-extrabold">تقييم الإشارة</th>
+                  <th class="py-3 px-3 font-extrabold text-center">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="subscribers-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DRAWER SECTION 4: DIAGNOSTICS & JSON EXTRACTOR -->
+      <section id="view-diagnostics" class="hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-black text-slate-900">تقرير الفحص الهندسي لجميع الأعمدة</h2>
+                <p class="text-[11px] text-slate-500">اضغط على أي عمود للانتقال إليه مباشرة في الواجهة الرئيسية</p>
+              </div>
+            </div>
+            <div id="pole-health-diagnostics" class="space-y-2.5 max-h-[55vh] overflow-y-auto"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-black text-slate-900">سحب واستيراد JSON المباشر</h2>
+                <p class="text-[11px] text-slate-500">استيراد هيكل أعمدة ومشتركين كامل بصيغة JSON</p>
+              </div>
+              <button type="button" onclick="copyExtractorScript()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white">نسخ كود السحب</button>
+            </div>
+
+            <textarea id="import-json-textarea" rows="5" placeholder="الصق كود JSON هنا..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs font-mono text-slate-900 outline-none"></textarea>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="importFromTextarea()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white">استيراد وتحديث الأعمدة</button>
+              <button type="button" onclick="fillSampleImportJSON()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300">نموذج JSON</button>
+              <button type="button" onclick="resetDefaultData()" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 mr-auto">إعادة ضبط الافتراضي</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </aside>
+
+  <!-- MODAL 1: SUBSCRIBER / PORT LIVE INSPECTION & EDIT -->
+  <div id="port-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 border border-slate-200 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+        <div>
+          <span id="modal-port-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 font-mono">FAT-01 • Port 1</span>
+          <h3 id="modal-sub-name" class="text-base font-black text-slate-900 mt-1">تفاصيل المشترك والفحص الضوئي</h3>
+        </div>
+        <button type="button" onclick="closePortDetailModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg font-bold">✕</button>
+      </div>
+      <div id="modal-port-content" class="space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: 24/7 CLOUD AUTO-SYNC SETUP (إعداد المزامنة التلقائية المباشرة 24/7) -->
+  <div id="cloud-sync-modal" onclick="if(event.target===this) closeCloudSyncModal()" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="lux-ring-card max-w-lg w-full p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <div class="flex items-center gap-3">
+          <span class="lux-circle-icon lux-circle-emerald" style="width: 40px; height: 40px; min-width: 40px; min-height: 40px;">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </span>
+          <div>
+            <h3 class="text-base font-black text-white">ربط المزامنة التلقائية 24/7 (GitHub Live Sync)</h3>
+            <p class="text-[11px] text-slate-400">يحدث التطبيق تلقائياً كل 3 دقائق عند أي تفعيل أو انتهاء بالصفحة</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCloudSyncModal()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold">✕</button>
+      </div>
+
+      <form onsubmit="saveCloudSyncConfig(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block text-slate-200 font-extrabold mb-1.5">رابط ملف المزامنة المباشر (GitHub Raw JSON URL)</label>
+          <input id="cloud-sync-url-input" type="url" placeholder="https://raw.githubusercontent.com/USERNAME/REPO/main/live_sync.json" class="w-full rounded-xl px-3.5 py-2.5 text-amber-200 placeholder-slate-500 font-mono text-xs outline-none" style="background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.15);" />
+          <p class="text-[11px] text-slate-400 mt-1.5">ضع رابط <span class="font-mono text-amber-400">live_sync.json</span> من مستودع GitHub الخاص بك ليقرأه التطبيق تلقائياً.</p>
+        </div>
+
+        <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="cloud-sync-enabled-chk" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-500" />
+            <span class="font-extrabold text-white">تفعيل التحديث التلقائي عند فتح التطبيق وكل 3 دقائق</span>
+          </label>
+        </div>
+
+        <div id="cloud-sync-status-box" class="p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] text-slate-300 space-y-1">
+          <div>الحالة الحالية: <strong id="cloud-sync-modal-state" class="text-amber-400">غير مربوط بعد</strong></div>
+          <div>آخر مزامنة: <span id="cloud-sync-modal-time" class="font-mono text-slate-400">—</span></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="triggerCloudSyncNow(true)" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold transition">فحص ومزامنة الآن</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black transition">حفظ وتفعيل الربط</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DIRECT SUBSCRIBER ACTIVATION & PAYMENT CARD PIN GATE (بوابة التفعيل ببطاقة الدفع والرمز السري للكارت) -->
+  <div id="activate-sub-modal" onclick="if(event.target===this) closeActivateSubModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="lux-ring-card max-w-lg w-full p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+        <div class="flex items-center gap-3">
+          <span class="lux-circle-icon lux-circle-emerald" style="width: 42px; height: 42px; min-width: 42px; min-height: 42px;">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="5" width="20" height="14" rx="2"/><path stroke-linecap="round" d="M2 10h20M6 15h4"/></svg>
+          </span>
+          <div>
+            <h3 class="text-base font-black text-white">تفعيل وتجديد المشترك (بطاقة دفع / محفظة)</h3>
+            <p id="activate-modal-sub-title" class="text-xs font-bold text-emerald-400">—</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeActivateSubModal()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold">✕</button>
+      </div>
+
+      <form onsubmit="confirmActivateSubscriber(event)" class="space-y-4 text-xs">
+        <input type="hidden" id="activate-sub-id-input" value="" />
+
+        <!-- Subscriber Quick Info Box -->
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 grid grid-cols-2 gap-2.5 text-[11px]">
+          <div>
+            <span class="text-slate-400 block">اسم الجهاز (Username):</span>
+            <span id="activate-modal-username" class="font-mono font-black text-white text-xs">—</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">معرف المشترك والصفحة:</span>
+            <span id="activate-modal-custid" class="font-mono font-black text-amber-400 text-xs">—</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">العمود والزون:</span>
+            <span id="activate-modal-pole" class="font-bold text-slate-200">—</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block">الانتهاء الحالي:</span>
+            <span id="activate-modal-old-exp" class="font-mono font-bold text-rose-400">—</span>
+          </div>
+        </div>
+
+        <!-- Package, Duration & Payment Method -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-slate-300 font-extrabold mb-1.5">الباقة (Service)</label>
+            <select id="activate-service-select" class="w-full rounded-xl px-3 py-2.5 text-white font-bold outline-none" style="background: #141619; border: 1px solid rgba(255,255,255,0.15);">
+              <option value="Basic">Basic (الأساسية)</option>
+              <option value="Fiber 35">Fiber 35</option>
+              <option value="Plus">Plus</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-extrabold mb-1.5">مدة التفعيل</label>
+            <select id="activate-months-select" class="w-full rounded-xl px-3 py-2.5 text-white font-bold outline-none" style="background: #141619; border: 1px solid rgba(255,255,255,0.15);">
+              <option value="1">1 شهر (30 يوم)</option>
+              <option value="3">3 أشهر (90 يوم)</option>
+              <option value="6">6 أشهر</option>
+              <option value="12">12 شهر (سنة)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-slate-300 font-extrabold mb-1.5">طريقة الدفع</label>
+            <select id="activate-payment-select" onchange="togglePaymentMethodFields()" class="w-full rounded-xl px-3 py-2.5 text-white font-bold outline-none" style="background: #141619; border: 1px solid rgba(255,255,255,0.15);">
+              <option value="بطاقة دفع">بطاقة دفع (Card PIN)</option>
+              <option value="محفظة">محفظة الوكيل (Wallet)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- MANDATORY PAYMENT CARD PIN FIELDS (حقول معلومات بطاقة الدفع الإجبارية) -->
+        <div id="payment-card-fields-box" class="p-4 rounded-2xl space-y-3" style="background: rgba(245, 158, 11, 0.08); border: 1.5px solid rgba(245, 158, 11, 0.38);">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-amber-300 text-xs flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="5" width="20" height="14" rx="2"/><path stroke-linecap="round" d="M2 10h20"/></svg>
+              <span>معلومات بطاقة الدفع / الكارت (إجباري للتفعيل بالبطاقة)</span>
+            </span>
+            <button type="button" onclick="pasteCardPinFromClipboard()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 font-bold text-[11px] transition">
+              📋 لصق رقم الكارت
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-slate-200 font-bold mb-1">الرقم السري لبطاقة الدفع (Voucher / Card PIN - 12 إلى 16 رقم) *</label>
+            <input
+              id="activate-card-pin-input"
+              type="text"
+              inputmode="numeric"
+              oninput="formatCardPinInput(this)"
+              placeholder="أدخل أرقام بطاقة التعبئة هنا (مثال: 4829-1048-9921-3841)..."
+              class="w-full rounded-xl px-3.5 py-2.5 text-amber-300 placeholder-slate-500 font-mono font-black text-sm tracking-wider outline-none"
+              style="background: rgba(0,0,0,0.55); border: 1.5px solid rgba(245,158,11,0.45);"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-slate-400 font-bold mb-1 text-[11px]">سيريال البطاقة / رقم الوصل (اختياري)</label>
+              <input
+                id="activate-card-serial-input"
+                type="text"
+                placeholder="مثال: SN-9948120..."
+                class="w-full rounded-xl px-3 py-2 text-white placeholder-slate-500 font-mono text-xs outline-none"
+                style="background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.12);"
+              />
+            </div>
+            <div>
+              <label class="block text-slate-400 font-bold mb-1 text-[11px]">ملاحظة التفعيل / اسم المسدد</label>
+              <input
+                id="activate-card-note-input"
+                type="text"
+                placeholder="مثال: تم التسديد نقداً..."
+                class="w-full rounded-xl px-3 py-2 text-white placeholder-slate-500 text-xs outline-none"
+                style="background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.12);"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- WALLET CONFIRMATION BOX (يظهر فقط عند اختيار المحفظة) -->
+        <div id="payment-wallet-fields-box" class="hidden p-3.5 rounded-2xl bg-blue-500/10 border border-blue-500/30 space-y-2">
+          <div class="font-black text-sky-300 text-xs">💳 التفعيل عبر رصيد محفظة الوكيل (Wallet)</div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-[11px] text-slate-300">
+            <input id="activate-wallet-confirm-chk" type="checkbox" class="w-4 h-4 rounded accent-emerald-500" />
+            <span>أؤكد خصم قيمة الاشتراك من محفظة الوكيل وتفعيل المشترك</span>
+          </label>
+        </div>
+
+        <!-- Validation Error Alert -->
+        <div id="activate-card-error" class="hidden p-3 rounded-xl bg-rose-950/90 border border-rose-500/60 text-rose-200 font-extrabold text-center text-xs">
+          ⚠️ يرجى إدخال الرقم السري لبطاقة الدفع (12 إلى 16 رقم) أولاً قبل إتمام التفعيل!
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+          <button type="button" onclick="openOfficialPortalForActivation()" class="px-3.5 py-2.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-black text-xs transition flex items-center gap-1.5" title="ينسخ رقم الكارت ويفتح صفحة المشترك في موقع المشروع الوطني">
+            <span>🌐 نسخ الكارت وفتح صفحة المشترك بالمشروع ↗</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeActivateSubModal()" class="px-3.5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition">إلغاء</button>
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg transition">⚡ تأكيد البطاقة وتفعيل الآن</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CABINET / FAT BOX CLEANUP & REAL POWER AUDIT (تصفية الكابينة وإزالة البورتات بدون بور) -->
+  <div id="cabinet-cleanup-modal" onclick="if(event.target===this) closeCabinetCleanupModal()" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="lux-ring-card max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-amber-500/40">
+      <!-- Header -->
+      <div class="p-4 sm:p-5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0" style="background: rgba(245, 158, 11, 0.08);">
+        <div class="flex items-center gap-3">
+          <span class="lux-circle-icon lux-circle-amber" style="width: 42px; height: 42px; min-width: 42px; min-height: 42px;">🧹</span>
+          <div>
+            <h3 id="cleanup-modal-title" class="text-base sm:text-lg font-black text-white">تصفية الكابينة / البوكس</h3>
+            <p id="cleanup-modal-subtitle" class="text-[11px] text-slate-300 font-semibold">فرز الشغالين، المنتهين المربوطين، والبورتات الميتة/بدون بور لتفريغ السبلتر</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="sendCabinetCleanupWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black transition">📲 تقرير واتساب للفني</button>
+          <button type="button" onclick="closeCabinetCleanupModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-black">✕ إغلاق</button>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div id="cleanup-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SUBSCRIBERS SPLIT DETAILS (نافذة فرز الطافي والشغال والتفاصيل) -->
+  <div id="split-details-modal" onclick="if(event.target===this) closeSplitDetailsModal()" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[88vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="p-4 sm:p-5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center text-lg font-black shadow">⚡</span>
+          <div>
+            <h3 id="split-modal-title" class="text-base sm:text-lg font-black text-white">فرز وتفاصيل المشتركين (الطافي ⇄ الشغال)</h3>
+            <p id="split-modal-subtitle" class="text-[11px] sm:text-xs text-slate-300">اضغط على أي مشترك للانتقال إلى عموده مباشرة أو تغيير حالته بضغطة واحدة</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeSplitDetailsModal()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black transition">
+          ✕ إغلاق
+        </button>
+      </div>
+
+      <!-- Modal Filter Tabs & Instant Search -->
+      <div class="p-3.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="split-tab-active" onclick="switchSplitModalTab('active')" class="px-3 py-1.5 rounded-xl text-xs font-black transition">
+            نشط (<span id="split-tab-cnt-active">0</span>)
+          </button>
+          <button type="button" id="split-tab-online_now" onclick="switchSplitModalTab('online_now')" class="px-3 py-1.5 rounded-xl text-xs font-black transition">
+            متصل الآن (<span id="split-tab-cnt-online_now">0</span>)
+          </button>
+          <button type="button" id="split-tab-disconnected_now" onclick="switchSplitModalTab('disconnected_now')" class="px-3 py-1.5 rounded-xl text-xs font-black transition">
+            غير متصل (<span id="split-tab-cnt-disconnected_now">0</span>)
+          </button>
+          <button type="button" id="split-tab-offline" onclick="switchSplitModalTab('offline')" class="px-3 py-1.5 rounded-xl text-xs font-black transition">
+            منتهي (<span id="split-tab-cnt-offline">0</span>)
+          </button>
+          <button type="button" id="split-tab-expiring" onclick="switchSplitModalTab('expiring')" class="px-3 py-1.5 rounded-xl text-xs font-black transition">
+            قربوا الانتهاء (<span id="split-tab-cnt-expiring">0</span>)
+          </button>
+          <button type="button" id="split-tab-no_net" onclick="switchSplitModalTab('no_net')" class="px-3 py-1.5 rounded-xl text-xs font-black transition">
+            بدون نت (<span id="split-tab-cnt-no_net">0</span>)
+          </button>
+          <button type="button" id="split-tab-newly_activated" onclick="switchSplitModalTab('newly_activated')" class="px-3 py-1.5 rounded-xl text-xs font-black transition">
+            مفعل حديثاً (<span id="split-tab-cnt-newly_activated">0</span>)
+          </button>
+          <button type="button" id="split-tab-newly_expired" onclick="switchSplitModalTab('newly_expired')" class="px-3 py-1.5 rounded-xl text-xs font-black transition">
+            منتهي حديثاً (<span id="split-tab-cnt-newly_expired">0</span>)
+          </button>
+          <button type="button" id="split-tab-all" onclick="switchSplitModalTab('all')" class="px-3 py-1.5 rounded-xl text-xs font-black transition">
+            الكل (<span id="split-tab-cnt-all">0</span>)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial min-w-[280px]">
+          <input
+            id="split-modal-search"
+            type="text"
+            oninput="renderSplitModalList()"
+            placeholder="🔍 ابحث بالاسم أو الرمز (مثال: HL أو DH أو KR)..."
+            class="flex-1 bg-white border border-slate-300 focus:border-blue-500 rounded-xl px-3 py-2 text-xs text-slate-900 font-bold outline-none"
+          />
+          <span id="split-modal-live-count-badge" class="px-3 py-2 rounded-xl bg-amber-500 text-slate-950 font-mono font-black text-xs whitespace-nowrap shadow-sm">
+            العدد: 0
+          </span>
+        </div>
+      </div>
+
+      <!-- Modal Subscribers Cards Grid -->
+      <div id="split-modal-body" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD / EDIT POLE (FAT BOX) -->
+  <div id="pole-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-slate-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 id="pole-modal-title" class="text-base font-black text-slate-900">إضافة عمود / بوكس FAT جديد</h3>
+        <button type="button" onclick="closePoleModal()" class="text-slate-400 hover:text-slate-700 p-1 font-bold">✕</button>
+      </div>
+
+      <form id="pole-form" onsubmit="savePoleForm(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="pole-edit-id" value="" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">رقم العمود (Pole No)</label>
+            <input id="pole-number-input" type="text" required placeholder="مثال: عمود 104" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">كود البوكس (FAT Code)</label>
+            <input id="pole-fat-input" type="text" required placeholder="مثال: FDW175-10" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono outline-none focus:border-blue-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">المنطقة / الزون</label>
+            <input id="pole-zone-input" type="text" required placeholder="مثال: الديوانية - زون FDW0175-2" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">بورت البدالة (OLT/PON)</label>
+            <input id="pole-olt-input" type="text" required placeholder="FDW175 / PON-1" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono outline-none focus:border-blue-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">سعة السبلتر (عدد البورتات)</label>
+            <select id="pole-capacity-input" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold outline-none focus:border-blue-600">
+              <option value="8">8 بورتات (Splitter 1:8)</option>
+              <option value="16">16 بورت (Splitter 1:16)</option>
+              <option value="24">24 بورت (Splitter 1:24)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">حساب الوكيل (الصفحة)</label>
+            <select id="pole-account-input" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold outline-none focus:border-blue-600">
+              <option value="alhil">حساب alhil</option>
+              <option value="hle">حساب hle</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-700 font-bold mb-1">ملاحظات فنية (اختياري)</label>
+          <input id="pole-notes-input" type="text" placeholder="مثال: قرب جامع الدغارة" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 outline-none focus:border-blue-600" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closePoleModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold">حفظ العمود</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADD / EDIT SUBSCRIBER ON A POLE PORT -->
+  <div id="subscriber-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-slate-200 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 id="sub-modal-title" class="text-base font-black text-slate-900">ربط / تعديل مشترك على عمود</h3>
+        <button type="button" onclick="closeSubscriberModal()" class="text-slate-400 hover:text-slate-700 p-1 font-bold">✕</button>
+      </div>
+
+      <form id="subscriber-form" onsubmit="saveSubscriberForm(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="sub-edit-id" value="" />
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">العمود / بوكس FAT</label>
+            <select id="sub-pole-select" onchange="populateAvailablePorts()" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold outline-none focus:border-blue-600"></select>
+          </div>
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">رقم البورت بالعمود</label>
+            <select id="sub-port-select" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold outline-none focus:border-blue-600"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">اسم المشترك</label>
+            <input id="sub-name-input" type="text" required placeholder="مثال: حيدر كاظم جاسم" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">كود الجهاز / اليوزر</label>
+            <input id="sub-username-input" type="text" required placeholder="مثال: FDW175-34-01KR" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono outline-none focus:border-blue-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">حالة الـ ONT</label>
+            <select id="sub-status-input" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold outline-none focus:border-blue-600">
+              <option value="online">شغال (Online)</option>
+              <option value="power_off">طافي كهرباء (DyingGasp)</option>
+              <option value="los">قطع ضوئي (LOS - مقطوع)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">حساب الوكيل (الصفحة)</label>
+            <select id="sub-account-input" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold outline-none focus:border-blue-600">
+              <option value="alhil">حساب alhil</option>
+              <option value="hle">حساب hle</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">بور المشترك ONT Rx (dBm)</label>
+            <input id="sub-rx-input" type="number" step="0.1" required value="-19.5" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">بور البدالة OLT Rx (dBm)</label>
+            <input id="sub-oltrx-input" type="number" step="0.1" required value="-21.2" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold outline-none focus:border-blue-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">رقم الهاتف</label>
+            <input id="sub-phone-input" type="text" placeholder="0780xxxxxxx" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label class="block text-slate-700 font-bold mb-1">سيريال الـ ONT</label>
+            <input id="sub-sn-input" type="text" placeholder="HWTC8A91B201" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-mono outline-none focus:border-blue-600" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeSubscriberModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold">حفظ المشترك</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: DEPLOY AS PRIVATE WEBSITE & PWA GUIDE -->
+  <div id="deploy-site-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 border border-slate-200 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300">موقع ويب خاص + تطبيق آيفون</span>
+          <h3 class="text-base sm:text-lg font-black text-slate-900 mt-1">تحديث موقعك المباشر (alhil-ftth.netlify.app)</h3>
+          <p class="text-xs text-slate-500">جميع المشتركين الـ 900 والأعمدة الـ 175 والحسابات الثانوية والمود الليلي/النهاري مدمجة بملف واحد</p>
+        </div>
+        <button type="button" onclick="closeDeploySiteModal()" class="text-slate-400 hover:text-slate-700 p-1 font-bold text-lg">✕</button>
+      </div>
+
+      <div class="bg-blue-50/70 rounded-2xl p-4 border border-blue-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 class="text-xs font-black text-blue-950">الخطوة 1: رمز الحماية السري وتحميل ملف موقعك (index.html)</h4>
+            <p class="text-[11px] text-blue-800">يمكنك وضع رمز سري ليطلب تسجيل الدخول عند فتح الرابط من الإنترنت</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-blue-600 text-white font-mono text-[11px] font-bold">index.html</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end text-xs">
+          <div class="sm:col-span-2">
+            <label class="block text-slate-700 font-bold mb-1">رمز الحماية السري للمدير العام</label>
+            <input id="site-pin-input" type="text" maxlength="12" placeholder="6 أحرف أو أكثر" class="w-full bg-white border border-blue-300 rounded-xl px-3 py-2 text-slate-900 font-mono font-bold outline-none focus:border-blue-600" />
+          </div>
+          <button type="button" onclick="saveSitePinSetting()" class="py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">
+            حفظ وتفعيل القفل
+          </button>
+        </div>
+
+        <div class="pt-1 flex flex-wrap items-center gap-2">
+          <button type="button" onclick="downloadStandaloneIndexHTML()" class="flex-1 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs sm:text-sm shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 transition">
+            <span>⬇️ اضغط هنا لتحميل ملف موقعك المحدث (index.html)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+          <span class="font-black text-slate-900 block">تحديث رابطك على Netlify</span>
+          <p class="text-slate-600 leading-relaxed">
+            ضع ملف <span class="font-mono font-bold">index.html</span> الجديد داخل مجلد <span class="font-mono font-bold">ftth</span>، ثم اسحب المجلد داخل صفحة <strong>Deploys</strong> في مشروعك <strong>alhil-ftth</strong> ليتحدث الرابط خلال ثوانٍ.
+          </p>
+          <a href="https://app.netlify.com/projects/alhil-ftth/deploys" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold transition">
+            فتح صفحة Deploys لمشروعك ↗
+          </a>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
+          <span class="font-black text-slate-900 block">📱 تثبيت الموقع كتطبيق على الآيفون</span>
+          <p class="text-slate-600 leading-relaxed">
+            افتح رابط موقعك في متصفح <strong>Safari</strong> بالآيفون &larr; اضغط زر <strong>المشاركة (Share)</strong> بالأسفل &larr; اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closeDeploySiteModal()" class="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRICT FULL-SCREEN MULTI-ACCOUNT LOGIN GATE (ROYAL GOLD & OBSIDIAN EDITION) -->
+  <div id="pin-lock-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at 50% 18%, rgba(245, 158, 11, 0.18), rgba(10, 8, 5, 0.98) 65%), #070604;">
+    <!-- Ambient Decorative Radar Rings in Login Background -->
+    <div class="fixed inset-0 pointer-events-none flex items-center justify-center opacity-15 overflow-hidden" aria-hidden="true">
+      <div class="w-[540px] h-[540px] rounded-full border border-amber-500/30"></div>
+      <div class="absolute w-[760px] h-[760px] rounded-full border border-amber-500/20"></div>
+    </div>
+
+    <div class="relative w-full max-w-md rounded-[28px] p-6 sm:p-8 border-2 border-amber-500/40 shadow-2xl space-y-6" style="background: linear-gradient(165deg, rgba(23, 19, 12, 0.96) 0%, rgba(12, 10, 6, 0.98) 100%); box-shadow: 0 25px 70px -10px rgba(0, 0, 0, 0.85), 0 0 40px -12px rgba(245, 158, 11, 0.35);">
+      <button type="button" id="close-login-modal-btn" onclick="closeLoginSwitchModal()" class="hidden absolute top-5 left-5 w-8 h-8 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-amber-300 font-bold text-sm flex items-center justify-center border border-amber-500/30">✕</button>
+
+      <!-- Centerpiece Luxury FTTH IQ RADAR Emblem & Brand Header -->
+      <div class="flex flex-col items-center text-center space-y-3 pt-1">
+        <div class="relative p-1 rounded-[26px] bg-gradient-to-b from-amber-300 via-amber-500 to-yellow-700 login-emblem-glow">
+          <img src="data:image/jpeg;base64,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" alt="FTTH IQ RADAR" class="w-28 h-28 sm:w-32 sm:h-32 rounded-[22px] object-cover block shadow-2xl" />
+          <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-amber-500 text-slate-950 font-mono font-black text-[10px] tracking-widest uppercase shadow-md whitespace-nowrap">
+            PRO EDITION
+          </span>
+        </div>
+
+        <div class="pt-2 space-y-1">
+          <h2 class="text-xl sm:text-2xl font-black tracking-wide" style="background: linear-gradient(90deg, #fef3c7, #f59e0b, #fde68a); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            FTTH IQ RADAR
+          </h2>
+          <p class="text-xs font-extrabold text-amber-300/90">بوابة الإدارة المركزية لأعمدة ومشتركي المشروع الوطني</p>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-[11px] font-bold text-amber-200/80 mt-1">
+            <span>الديوانية • القاطع الميداني</span>
+            <span>•</span>
+            <span class="font-mono text-amber-400">980 مشترك</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-[11px] text-amber-200/70 mb-2">أول دخول: اكتب admin ورمزاً سرياً جديداً (6 أحرف أو أكثر) ليُحفظ كرمز المدير.</p><form onsubmit="unlockSiteWithPin(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="flex items-center gap-1.5 text-amber-200 font-extrabold mb-1.5">
+            <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>اسم المستخدم (Username)</span>
+          </label>
+          <input id="login-username-input" name="username" type="text" autocomplete="username" required placeholder="أدخل اسم المستخدم (مثال: admin)..." class="w-full rounded-xl px-4 py-3 text-amber-100 placeholder-amber-200/40 font-mono font-bold text-sm outline-none transition" style="background: rgba(10, 8, 4, 0.85); border: 1.5px solid rgba(245, 158, 11, 0.35);" />
+        </div>
+
+        <div>
+          <label class="flex items-center gap-1.5 text-amber-200 font-extrabold mb-1.5">
+            <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path stroke-linecap="round" d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <span>الرمز السري (Password / PIN)</span>
+          </label>
+          <div class="relative">
+            <input id="pin-unlock-input" name="password" type="password" autocomplete="current-password" required placeholder="أدخل الرمز السري..." class="w-full rounded-xl px-4 py-3 pl-16 text-amber-100 placeholder-amber-200/40 font-mono font-bold text-sm outline-none transition" style="background: rgba(10, 8, 4, 0.85); border: 1.5px solid rgba(245, 158, 11, 0.35);" />
+            <button type="button" onclick="togglePasswordVisibility()" id="toggle-pwd-btn" class="absolute left-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-[11px] font-extrabold transition">
+              إظهار
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Password Checkbox -->
+        <div class="flex items-center justify-between pt-0.5">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="remember-password-checkbox" type="checkbox" checked class="w-4 h-4 rounded accent-amber-500" />
+            <span class="font-extrabold text-amber-200/90 text-xs">حفظ كلمة السر وتذكر الدخول على هذا الجهاز</span>
+          </label>
+        </div>
+
+        <div id="login-error-msg" class="hidden rounded-xl bg-rose-950/90 border border-rose-500/60 text-rose-200 px-3 py-2.5 font-extrabold text-center">
+          اسم المستخدم أو الرمز السري غير صحيح!
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl font-black text-sm text-slate-950 shadow-lg transition flex items-center justify-center gap-2 cursor-pointer" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%); box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.5);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+          <span>دخول إلى الرادار وحفظ الحساب</span>
+        </button>
+      </form>
+
+      <div class="pt-3 border-t border-amber-500/20 flex items-center justify-between text-[11px] text-amber-200/60 font-bold">
+        <span>إدارة الوكيل: الهلالي (alhil &amp; hle)</span>
+        <span class="font-mono text-amber-400/80">FTTH IQ v3.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] w-max max-w-[90vw] text-center hidden bg-slate-900 text-white rounded-2xl px-4 py-3 text-xs font-bold shadow-xl flex items-center gap-2 border border-slate-700">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <span id="toast-text">تم التحديث بنجاح</span>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

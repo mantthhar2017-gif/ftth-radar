@@ -1,0 +1,25 @@
+/* mobile layout v1 */
+#btn-header-download-site{display:none!important}
+@media (max-width:640px){
+  .lux-ring-card{padding:.85rem!important}
+  /* header: theme toggle + user + menu in one row */
+  header .flex-wrap:has(> #current-user-pill){flex-wrap:nowrap!important;gap:.4rem!important;width:100%;justify-content:space-between}
+  header #current-user-pill{padding:.3rem .5rem!important;gap:.35rem!important;font-size:11px!important}
+  header #theme-btn-light,header #theme-btn-dark,header #theme-btn-gold{padding:.3rem .5rem!important}
+  #btn-open-settings-drawer{font-size:0!important;padding:.4rem .7rem!important}
+  #btn-open-settings-drawer::before{content:'☰';font-size:16px;line-height:1}
+  /* search hint */
+  #app-main section label.block span:last-child{display:none}
+  /* status rows -> compact 2-column cards */
+  div:has(> .lux-status-row){display:grid!important;grid-template-columns:1fr 1fr;gap:.5rem}
+  .lux-status-row{margin:0!important;flex-direction:column!important;align-items:stretch!important;gap:.35rem!important;padding:.6rem .7rem!important}
+  .lux-status-row .truncate{display:none}
+  .lux-status-row .lux-circle-icon{width:30px!important;height:30px!important;flex:none}
+  .lux-status-row .lux-circle-icon svg{width:16px!important;height:16px!important}
+  .lux-status-row>div:first-child{gap:.5rem!important}
+  .lux-status-row>div:last-child{justify-content:space-between}
+  .lux-status-row>div:last-child>svg{display:none}
+  .lux-status-row>div:last-child>span:last-of-type{font-size:1.5rem!important}
+  /* top status bar */
+  #cloud-sync-pill{font-size:11px!important;padding:.3rem .6rem!important}
+}
