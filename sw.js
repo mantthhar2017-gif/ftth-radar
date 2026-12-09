@@ -1,8 +1,9 @@
-const CACHE_NAME = 'ftth-poles-radar-pwa-v13';
+const CACHE_NAME = 'ftth-poles-radar-pwa-v14';
 const ASSETS = [
   './',
   './index.html',
   './app.js',
+  './cloud.js',
   './styles.css',
   './mobile.css',
   './fonts.css',
@@ -32,6 +33,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = event.request.url || '';
+  if (!url.startsWith(self.location.origin)) return;
   if (url.includes('githubusercontent.com') || url.includes('api.github.com') || url.includes('live_sync.json')) {
     return;
   }
